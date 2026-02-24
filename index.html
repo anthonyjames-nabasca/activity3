@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 5 Best New Movies</title>
+
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --line: rgba(240, 246, 252, 0.12);
+      --link: #2f81f7;
+      --shadow: 0 12px 30px rgba(0, 0, 0, .35);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% -10%, rgba(47, 129, 247, .18), transparent 60%),
+        radial-gradient(1000px 600px at 90% 0%, rgba(35, 134, 54, .16), transparent 55%),
+        var(--bg);
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      max-width: 1050px;
+      margin: 28px auto;
+      padding: 0 16px 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content:center; ;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .01));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content:center;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(47, 129, 247, .35), rgba(35, 134, 54, .25));
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+
+    .mark svg { width: 18px; height: 18px; opacity: .9; }
+
+  .titlewrap{ text-align:center; }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: var(--mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .02);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #238636;
+      box-shadow: 0 0 0 3px rgba(35, 134, 54, .18);
+    }
+
+    /* ✅ LAYOUT RULES LIKE YOUR PICTURE:
+       < 601px  => 1 column
+       601-900  => 2 columns
+       > 900px  => 3 columns
+    */
+    .grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr; /* < 601px default */
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (min-width: 601px) and (max-width: 900px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 901px) {
+      .grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .movie {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+      overflow: hidden;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+
+    .movie:hover {
+      transform: translateY(-2px);
+      border-color: rgba(47, 129, 247, .35);
+    }
+
+    .movie-head {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .03), transparent);
+    }
+
+    .movie-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 750;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .movie-number {
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+
+    /* Poster then links below it */
+    .movie-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .poster {
+      width: 140px;
+      height: 205px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #0b1220;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+    }
+
+    .poster-wrap {
+      display: flex;
+      justify-content: flex-start; /* like sample */
+    }
+
+    .links {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .url {
+      display: block;
+      margin: 6px 0;
+      font-family: var(--mono);
+    }
+
+    .yt {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(47, 129, 247, .10);
+      color: var(--text);
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .yt:hover {
+      border-color: rgba(47, 129, 247, .45);
+      text-decoration: none;
+    }
+
+    .yt svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+    }
+
+    /* ✅ For < 601px: make poster bigger + center (like your sample) */
+    @media (max-width: 600px) {
+      .poster-wrap { justify-content: center; }
+      .poster { width: 240px; height: 340px; }
+      .movie-title { font-size: 15px; }
+    }
+
+    .footer {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      font-family: var(--mono);
+      opacity: .9;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path fill="currentColor"
+              d="M4 6a2 2 0 0 1 2-2h3l1 2h4l1-2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm2 0v2h3V6H6zm0 4v2h3v-2H6zm0 4v2h3v-2H6zm10-8v2h3V6h-3zm0 4v2h3v-2h-3zm0 4v2h3v-2h-3z" />
+          </svg>
+        </div>
+        <div class="titlewrap">
+          <h1>The 5 Best New Movies</h1>
+          
+        </div>
+      </div>
+    </header>
+
+    <section class="grid">
+
+      <!-- 1 -->
+      <article class="movie">
+        <div class="movie-head">
+          <p class="movie-title"><span class="movie-number">1.</span> Star Trek: Section 31</p>
+        </div>
+
+        <div class="movie-body">
+          <div class="poster-wrap">
+            <img class="poster" src="startrek.jpg" alt="Star Trek: Section 31 Poster">
+          </div>
+
+          <div class="links">
+            <a class="url" href="https://en.wikipedia.org/wiki/Star_Trek:_Section_31" target="_blank" rel="noopener">
+              https://en.wikipedia.org/wiki/Star_Trek:_Section_31
+            </a>
+            <a class="url" href="https://www.imdb.com/title/tt9603060/" target="_blank" rel="noopener">
+              https://www.imdb.com/title/tt9603060/
+            </a>
+
+            <a class="yt" href="https://www.youtube.com/watch?v=63k1Otp9qtM" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#FF0000"
+                  d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5A3 3 0 0 0 2.4 7.2 31.6 31.6 0 0 0 2 12a31.6 31.6 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 22 12a31.6 31.6 0 0 0-.4-4.8z" />
+                <path fill="#fff" d="M10 15.5v-7l6 3.5-6 3.5z" />
+              </svg>
+              Star Trek: Section 31 | Official Trailer | Paramount+
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="movie">
+        <div class="movie-head">
+          <p class="movie-title"><span class="movie-number">2.</span> A Minecraft Movie</p>
+        </div>
+
+        <div class="movie-body">
+          <div class="poster-wrap">
+            <img class="poster" src="minecraft.jpg" alt="A Minecraft Movie Poster">
+          </div>
+
+          <div class="links">
+            <a class="url" href="https://en.wikipedia.org/wiki/A_Minecraft_Movie" target="_blank" rel="noopener">
+              https://en.wikipedia.org/wiki/A_Minecraft_Movie
+            </a>
+            <a class="url" href="https://www.imdb.com/title/tt3566834/plotsummary/?ref_=tt_ov_pl" target="_blank" rel="noopener">
+              https://www.imdb.com/title/tt3566834/plotsummary/?ref_=tt_ov_pl
+            </a>
+
+            <a class="yt" href="https://www.youtube.com/watch?v=wJO_vIDZn-I" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#FF0000"
+                  d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5A3 3 0 0 0 2.4 7.2 31.6 31.6 0 0 0 2 12a31.6 31.6 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 22 12a31.6 31.6 0 0 0-.4-4.8z" />
+                <path fill="#fff" d="M10 15.5v-7l6 3.5-6 3.5z" />
+              </svg>
+              A Minecraft Movie | Official Trailer
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="movie">
+        <div class="movie-head">
+          <p class="movie-title"><span class="movie-number">3.</span> The Alto Knights</p>
+        </div>
+
+        <div class="movie-body">
+          <div class="poster-wrap">
+            <img class="poster" src="altoknights.jpg" alt="The Alto Knights Poster">
+          </div>
+
+          <div class="links">
+            <a class="url" href="https://en.wikipedia.org/wiki/The_Alto_Knights" target="_blank" rel="noopener">
+              https://en.wikipedia.org/wiki/The_Alto_Knights
+            </a>
+            <a class="url" href="https://www.imdb.com/title/tt21815562/?ref_=fn_t_1" target="_blank" rel="noopener">
+              https://www.imdb.com/title/tt21815562/?ref_=fn_t_1
+            </a>
+
+            <a class="yt" href="https://www.youtube.com/watch?v=1aayuOp0AnE" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#FF0000"
+                  d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5A3 3 0 0 0 2.4 7.2 31.6 31.6 0 0 0 2 12a31.6 31.6 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 22 12a31.6 31.6 0 0 0-.4-4.8z" />
+                <path fill="#fff" d="M10 15.5v-7l6 3.5-6 3.5z" />
+              </svg>
+              The Alto Knights | Official Trailer
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="movie">
+        <div class="movie-head">
+          <p class="movie-title"><span class="movie-number">4.</span> Inheritance</p>
+        </div>
+
+        <div class="movie-body">
+          <div class="poster-wrap">
+            <img class="poster" src="inheritance.jpg" alt="Inheritance Poster">
+          </div>
+
+          <div class="links">
+            <a class="url" href="https://en.wikipedia.org/wiki/Inheritance_(2020_film)" target="_blank" rel="noopener">
+              https://en.wikipedia.org/wiki/Inheritance_(2020_film)
+            </a>
+            <a class="url" href="https://www.imdb.com/title/tt7923220/?ref_=fn_t_1" target="_blank" rel="noopener">
+              https://www.imdb.com/title/tt7923220/?ref_=fn_t_1
+            </a>
+
+            <a class="yt" href="https://www.youtube.com/watch?v=3q7JOLZxjqY" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#FF0000"
+                  d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5A3 3 0 0 0 2.4 7.2 31.6 31.6 0 0 0 2 12a31.6 31.6 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 22 12a31.6 31.6 0 0 0-.4-4.8z" />
+                <path fill="#fff" d="M10 15.5v-7l6 3.5-6 3.5z" />
+              </svg>
+              Inheritance | Official Trailer (HD) | Vertical Entertainment
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="movie">
+        <div class="movie-head">
+          <p class="movie-title"><span class="movie-number">5.</span> Sorry, Baby</p>
+        </div>
+
+        <div class="movie-body">
+          <div class="poster-wrap">
+            <img class="poster" src="sorrybaby.jpg" alt="Sorry, Baby Poster">
+          </div>
+
+          <div class="links">
+            <a class="url" href="https://en.wikipedia.org/wiki/Sorry,_Baby_(2025_film)" target="_blank" rel="noopener">
+              https://en.wikipedia.org/wiki/Sorry,_Baby_(2025_film)
+            </a>
+            <a class="url" href="https://www.imdb.com/title/tt32843349/?ref_=fn_t_1" target="_blank" rel="noopener">
+              https://www.imdb.com/title/tt32843349/?ref_=fn_t_1
+            </a>
+
+            <a class="yt" href="https://www.youtube.com/watch?v=Rc0jgWoZo9w" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#FF0000"
+                  d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5A3 3 0 0 0 2.4 7.2 31.6 31.6 0 0 0 2 12a31.6 31.6 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 22 12a31.6 31.6 0 0 0-.4-4.8z" />
+                <path fill="#fff" d="M10 15.5v-7l6 3.5-6 3.5z" />
+              </svg>
+              Sorry, Baby | Official Trailer HD | A24
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <div class="footer">NMSC @ 2026 - Anthony James Nabasca</div>
+  </main>
+</body>
+
+</html>
